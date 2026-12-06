@@ -1,0 +1,39 @@
+Test phase: 50 episodes per opponent; scores are the TEAM score of each online episode (the agent keeps learning).
+early = mean of episodes 1-10, late = mean of the last 20; 'paired' = same test opponent and game seeds for every agent.
+
+== fixed opponents (18 agent-opponent pairs) ==
+  PPO                          early   54.9   late   55.0   all   54.7
+  MBOM                         early   56.4   late   55.0   all   55.4
+  MBOM + reciprocal rollouts   early   56.5   late   55.9   all   55.5
+  A* (classical search)        early   63.1   late   61.6   all   62.3
+  paired MBOM - PPO: mean +0.68 (95% CI +-1.45), p = 0.385, wins 9/18
+  paired MBOM + reciprocal rollouts - PPO: mean +0.84 (95% CI +-1.47), p = 0.295, wins 8/18
+  paired MBOM + reciprocal rollouts - MBOM: mean +0.16 (95% CI +-0.55), p = 0.594, wins 9/18
+  paired MBOM - A* (classical search): mean -6.90 (95% CI +-2.12), p = 0.000, wins 1/18
+  paired PPO - A* (classical search): mean -7.58 (95% CI +-1.73), p = 0.000, wins 0/18
+
+== naive opponents (18 agent-opponent pairs) ==
+  PPO                          early   56.2   late   65.5   all   61.2
+  MBOM                         early   56.2   late   67.1   all   62.2
+  MBOM + reciprocal rollouts   early   56.9   late   67.4   all   62.7
+  A* (classical search)        early   61.8   late   73.7   all   69.9
+  paired MBOM - PPO: mean +1.08 (95% CI +-1.73), p = 0.248, wins 9/18
+  paired MBOM + reciprocal rollouts - PPO: mean +1.55 (95% CI +-1.71), p = 0.104, wins 8/18
+  paired MBOM + reciprocal rollouts - MBOM: mean +0.46 (95% CI +-0.61), p = 0.171, wins 11/18
+  paired MBOM - A* (classical search): mean -7.65 (95% CI +-2.24), p = 0.000, wins 1/18
+  paired PPO - A* (classical search): mean -8.74 (95% CI +-1.87), p = 0.000, wins 0/18
+
+== reasoning opponents (18 agent-opponent pairs) ==
+  PPO                          early   68.7   late   69.2   all   68.8
+  MBOM                         early   68.8   late   70.0   all   69.5
+  MBOM + reciprocal rollouts   early   69.4   late   68.5   all   68.3
+  A* (classical search)        early   80.3   late   78.8   all   79.8
+  paired MBOM - PPO: mean +0.73 (95% CI +-1.95), p = 0.484, wins 9/18
+  paired MBOM + reciprocal rollouts - PPO: mean -0.45 (95% CI +-2.30), p = 0.712, wins 7/18
+  paired MBOM + reciprocal rollouts - MBOM: mean -1.19 (95% CI +-1.26), p = 0.091, wins 7/18
+  paired MBOM - A* (classical search): mean -10.33 (95% CI +-2.21), p = 0.000, wins 1/18
+  paired PPO - A* (classical search): mean -11.07 (95% CI +-1.89), p = 0.000, wins 0/18
+
+== opponent-model quality at test time (MBOM variants) ==
+  MBOM                         KL 0.161  top-1 accuracy 0.79  mean alpha (level0, level1) = (0.85, 0.15)
+  MBOM + reciprocal rollouts   KL 0.162  top-1 accuracy 0.78  mean alpha (level0, level1) = (0.85, 0.15)

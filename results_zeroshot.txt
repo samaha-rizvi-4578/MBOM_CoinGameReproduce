@@ -1,0 +1,39 @@
+Zero-shot cross-grid evaluation: agents pre-trained on 3x3, evaluated on [3, 5, 7] with NO weight update.
+Weights bit-identical before/after evaluation in every run: True
+6 unseen fixed test opponents x 20 episodes per agent and board.  Opponents are also the 3x3-trained snapshots.
+joint score = team reward per 150-step episode;  % of cooperative = score / score of the hand-coded cooperative policy on that board;
+opponent steal rate = share of collected coins that the OPPONENT took although they were the agent's colour;  agent wrong-colour rate = the agent took the opponent's colour.
+
+== board 3x3   (cooperative reference 80.4) ==
+  PPO                          joint score   54.8  ( 68.2% of cooperative)   opp steal rate 0.034   agent wrong-colour rate 0.019   coins/episode  60.1
+  MBOM                         joint score   55.5  ( 69.1% of cooperative)   opp steal rate 0.034   agent wrong-colour rate 0.025   coins/episode  61.6
+  MBOM + reciprocal rollouts   joint score   55.5  ( 69.1% of cooperative)   opp steal rate 0.034   agent wrong-colour rate 0.025   coins/episode  61.6
+  A* (classical search)        joint score   62.0  ( 77.1% of cooperative)   opp steal rate 0.027   agent wrong-colour rate 0.000   coins/episode  64.5
+  paired MBOM - PPO: +0.70  (p = 0.381, wins 11/18)
+  paired MBOM + reciprocal rollouts - PPO: +0.72  (p = 0.369, wins 11/18)
+  paired MBOM + reciprocal rollouts - MBOM: +0.01  (p = 0.331, wins 1/18)
+  paired MBOM - A* (classical search): -6.43  (p = 0.000, wins 1/18)
+  paired PPO - A* (classical search): -7.14  (p = 0.000, wins 0/18)
+
+== board 5x5   (cooperative reference 53.1) ==
+  PPO                          joint score   26.0  ( 49.1% of cooperative)   opp steal rate 0.024   agent wrong-colour rate 0.013   coins/episode  27.8
+  MBOM                         joint score   26.6  ( 50.2% of cooperative)   opp steal rate 0.022   agent wrong-colour rate 0.021   coins/episode  28.7
+  MBOM + reciprocal rollouts   joint score   26.6  ( 50.2% of cooperative)   opp steal rate 0.023   agent wrong-colour rate 0.021   coins/episode  28.7
+  A* (classical search)        joint score   30.0  ( 56.6% of cooperative)   opp steal rate 0.020   agent wrong-colour rate 0.000   coins/episode  30.9
+  paired MBOM - PPO: +0.59  (p = 0.180, wins 12/18)
+  paired MBOM + reciprocal rollouts - PPO: +0.59  (p = 0.183, wins 12/18)
+  paired MBOM + reciprocal rollouts - MBOM: -0.01  (p = 0.668, wins 1/18)
+  paired MBOM - A* (classical search): -3.38  (p = 0.000, wins 2/18)
+  paired PPO - A* (classical search): -3.98  (p = 0.000, wins 1/18)
+
+== board 7x7   (cooperative reference 39.1) ==
+  PPO                          joint score   13.5  ( 34.6% of cooperative)   opp steal rate 0.030   agent wrong-colour rate 0.013   coins/episode  14.5
+  MBOM                         joint score   12.9  ( 33.1% of cooperative)   opp steal rate 0.026   agent wrong-colour rate 0.018   coins/episode  14.0
+  MBOM + reciprocal rollouts   joint score   12.9  ( 33.1% of cooperative)   opp steal rate 0.026   agent wrong-colour rate 0.018   coins/episode  14.0
+  A* (classical search)        joint score   17.3  ( 44.3% of cooperative)   opp steal rate 0.017   agent wrong-colour rate 0.000   coins/episode  17.8
+  paired MBOM - PPO: -0.57  (p = 0.305, wins 7/18)
+  paired MBOM + reciprocal rollouts - PPO: -0.57  (p = 0.305, wins 7/18)
+  paired MBOM + reciprocal rollouts - MBOM: +0.00  (p = nan, wins 0/18)
+  paired MBOM - A* (classical search): -4.39  (p = 0.000, wins 1/18)
+  paired PPO - A* (classical search): -3.81  (p = 0.000, wins 2/18)
+
